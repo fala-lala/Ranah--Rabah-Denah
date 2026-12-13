@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RANAH — Spatial Audio Guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="app">
+    <!-- HEADER UTAMA -->
+    <header class="sonar-header" id="main-header">
+        <div class="brand-wrap">
+            <div class="radar-ring" aria-hidden="true"></div>
+            <div>
+                <div class="brand-name" id="header-title">RANAH</div>
+                <div style="font-size:0.8rem; color:var(--muted);" id="header-sub">Raba Denah Digital</div>
+            </div>
+        </div>
+        <span class="braille-pill" id="header-braille" aria-hidden="true">⠗⠁⠝⠁⠓</span>
+    </header>
+
+    <!-- VISUALIZER & STATUS AUDIO -->
+    <section class="audio-stage" aria-live="polite">
+        <div class="lokasi-tag" id="lokasi-badge">📍 Lobi Utama Lantai 1 (Titik Anda di Sini)</div>
+        <div class="visualizer" id="visualizer" aria-hidden="true">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+        <p id="status-suara" style="font-size:0.95rem; color:var(--muted); text-align:center;">
+            Ketuk layar atau gunakan tombol suara di bawah
+        </p>
+    </section>
+
+    <!-- VIEW 1: DAFTAR LANTAI / RUANGAN -->
+    <section id="view-menu">
+        <p class="lokasi-tag" id="menu-kicker" style="margin-bottom:0.3rem; display:none;"></p>
+        <h1 id="menu-heading" style="margin-bottom:0.85rem;">Pilih Lantai</h1>
+        <ul class="daftar" id="menu-list"></ul>
+
+        <div style="margin-top: 1.35rem;" id="menu-actions">
+            <button type="button" class="btn btn-danger" id="btn-evakuasi" style="width:100%;">
+                🚨 Jalur Evakuasi Darurat
+            </button>
+            <button type="button" class="btn" id="btn-back-lantai" style="width:100%; display:none;">
+                ⬅ Kembali ke Daftar Lantai
+            </button>
+        </div>
+    </section>
+
+    <!-- VIEW 2: PANDUAN LANGKAH RUTE -->
+    <section id="view-rute" style="display:none; flex-direction:column; gap:1.35rem;">
+        <div class="step-card" id="step-card" aria-live="polite">
+            <div class="step-meta">
+                <span class="step-badge" id="hitung">LANGKAH 1 / 4</span>
+                <span id="rute-sub-label" style="font-size:0.85rem; color:var(--amber);">Lantai 1</span>
+            </div>
+            <h2 id="rute-judul" style="font-family:'Space Grotesk',sans-serif; font-size:1.35rem; color:var(--amber); margin-bottom:0.65rem;"></h2>
+            <p class="step-text" id="teks-langkah"></p>
+            <p class="swipe-hint">👈 Usap kiri untuk lanjut • Usap kanan untuk mundur 👉</p>
+        </div>
+
+        <div class="btn-grid">
+            <button type="button" class="btn" id="btn-sebelum">⬅ Mundur</button>
+            <button type="button" class="btn btn-primary" id="btn-lanjut">Lanjut ➡</button>
+        </div>
+
+        <div>
+            <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.4rem;">KECEPATAN SUARA</p>
+            <div class="speed-bar">
+                <button type="button" class="speed-btn" data-laju="0.75">Pelan</button>
+                <button type="button" class="speed-btn aktif" data-laju="0.95">Normal</button>
+                <button type="button" class="speed-btn" data-laju="1.2">Cepat</button>
+            </div>
+        </div>
+
+        <button type="button" class="btn" id="btn-ganti-tujuan" style="width:100%;">
+            🏠 Ganti Tujuan / Lantai
+        </button>
+    </section>
+</main>
+
+<!-- STICKY BOTTOM THUMB DOCK -->
+<div class="bottom-dock">
+    <div class="dock-inner">
+        <button type="button" class="btn btn-primary" id="btn-ulangi-utama">
+            🔊 Ulangi
+        </button>
+        <button type="button" class="btn btn-mic" id="btn-mic">
+            🎙️ Perintah Suara
+        </button>
+    </div>
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
